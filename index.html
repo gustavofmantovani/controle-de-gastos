@@ -736,6 +736,14 @@ button.mini{
       }catch(e){
         return false;
       }
+    },
+    remove:function(k){
+      try{
+        localStorage.removeItem(k);
+        return true;
+      }catch(e){
+        return false;
+      }
     }
   };
 
@@ -912,6 +920,8 @@ button.mini{
   });
 
   $("logout").onclick=function(){
+    store.remove(PFX+"session");
+
     user=null;
     data=[];
     cards=[];
@@ -928,6 +938,11 @@ button.mini{
 
   function enter(k,name){
     user=k;
+
+    store.set(PFX+"session",JSON.stringify({
+      user:k,
+      name:name
+    }));
 
     var raw=store.get(PFX+"data:"+k);
     load(raw);
@@ -2075,6 +2090,51 @@ button.mini{
       }
     }
   });
+
+  /* ---------- RESTAURAR SESSÃO ---------- */
+
+  function restoreSession(){
+    var raw=store.get(PFX+"session");
+
+    if(!raw)return;
+
+    try{
+      var session=JSON.parse(raw);
+
+      if(!session||typeof session.user!=="string"){
+        store.remove(PFX+"session");
+        return;
+      }
+
+      var k=key(session.user);
+
+      if(!k){
+        store.remove(PFX+"session");
+        return;
+      }
+
+      var rec=store.get(PFX+"user:"+k);
+
+      if(!rec){
+        store.remove(PFX+"session");
+        return;
+      }
+
+      var account=JSON.parse(rec);
+
+      if(!account||!account.name){
+        store.remove(PFX+"session");
+        return;
+      }
+
+      enter(k,account.name);
+
+    }catch(e){
+      store.remove(PFX+"session");
+    }
+  }
+
+  restoreSession();
 
 })();
 </script>
