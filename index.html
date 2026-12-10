@@ -1,39 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Controle de gastos</title>
-  
+
 <link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./192x192.png">
 
 <meta name="theme-color" content="#0f6b73">
-
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Controle Gastos">
-
 <meta name="mobile-web-app-capable" content="yes">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💰</text></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+
 <style>
 :root{--bg:#fff;--card:#f6f8f7;--ink:#16221e;--mute:#5e6b66;--line:#dfe5e2;--acc:#0f6b73;--acc-ink:#fff;--ok:#2f8a4f;--good:#1a9a4a;--mid:#f2b100;--bad:#d92d20;color-scheme:light}
 *{box-sizing:border-box}
 html{height:100%}
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function() {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(function(registration) {
-        console.log("Aplicativo preparado:", registration.scope);
-      })
-      .catch(function(error) {
-        console.error("Erro ao preparar aplicativo:", error);
-      });
-  });
-}
-</script>
 body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 .wrap{max-width:640px;margin:0 auto;padding:16px}
 h1,h2{margin:0;font-weight:800;letter-spacing:-.02em}
@@ -113,6 +101,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;flex:none}
 .hcol.sel span:last-child{color:var(--ink);font-weight:800}
 </style>
 </head>
+
 <body>
 <div class="wrap">
 
@@ -396,7 +385,6 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;flex:none}
       return '<div class="cat"><div class="split"><span>'+esc(c)+'</span><span>'+brl(cats[c])+(ms.inc>0?' · '+Math.round(cats[c]/ms.inc*100)+'% da entrada':'')+'</span></div><div class="bar"><i style="width:'+(cats[c]/tot*100)+'%"></i></div></div>';
     }).join(""):'<div class="empty">Sem gastos neste mês.</div>';
 
-
     var rows=all.slice().sort(function(a,b){return b.date.localeCompare(a.date)});
     var crow=ci.filter(function(x){return x.c.paid[x.i]}).map(function(x){
       return '<div class="item">'+
@@ -615,7 +603,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;flex:none}
         '<button class="del" data-gd="'+g.id+'" aria-label="Excluir meta">✕</button></div>'+
         '<div class="miles">'+miles+'</div>'+
         (extra?'<div class="mute" style="text-align:center">'+extra+'</div>':'')+
-                '<div class="row" style="margin-top:8px"><input inputmode="decimal" placeholder="Valor (R$)" data-in="'+g.id+'">'+
+        '<div class="row" style="margin-top:8px"><input inputmode="decimal" placeholder="Valor (R$)" data-in="'+g.id+'">'+
         '<button data-dep="'+g.id+'" style="background:'+c+'">Guardar</button><button class="ghost" data-wd="'+g.id+'">Retirar</button></div></div>';
     }).join(""):'<div class="card empty">Crie sua primeira meta acima e comece a guardar.</div>';
   }
@@ -644,7 +632,23 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;flex:none}
     }
   });
 
-  })();
+})();
 </script>
+
+<!-- Registro do Service Worker para instalação e funcionamento offline -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(function(registration) {
+        console.log("Aplicativo preparado:", registration.scope);
+      })
+      .catch(function(error) {
+        console.error("Erro ao preparar aplicativo:", error);
+      });
+  });
+}
+</script>
+
 </body>
 </html>
