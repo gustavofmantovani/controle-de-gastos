@@ -1,12 +1,12 @@
 
-const CACHE_NAME = "controle-gastos-v2";
+const CACHE_NAME = "controle-gastos-v3";
 
 const APP_FILES = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./192x192.png",
-  "./512x512.png"
+  "./192correto.png?v=2",
+  "./512correto.png?v=2"
 ];
 
 const APP_SCOPE = self.registration.scope;
